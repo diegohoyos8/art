@@ -1,0 +1,4 @@
+{"nombre": "ARO", "generador": "aro", "papel": "A3",
+ "plumas": ["Micron azul", "Micron verde", "Micron negro 0.3"],
+ "parametros": {"derretir": 0.22, "goteos": 4, "largo-goteo": 0.9, "moire": 1.06, "corte": 0.5, "franja": 0.22},
+ "semilla": 8}

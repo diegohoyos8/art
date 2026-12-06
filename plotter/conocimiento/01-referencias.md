@@ -15,3 +15,10 @@ combinaciones de color (rojo, amarillo, azul)**. Favorita: la nº 2 (Ranolph, "S
 | 10 | chris bly, bloques primarios | Rectángulos tramados R/Y/B/negro, degradados de espaciado, guías | `bloques` |
 | 11-14 | chris bly, Genuary 27 | Truchet curvo con trazo grueso (pluma de punta ancha) | `truchet` (existente) |
 | 13 | DesignMorphine (Rhino+Grasshopper) | Píxeles/barras de punta ancha | pendiente |
+
+## Feedback del usuario (dic 2026)
+- ✅ Gustan: `tela` (azul + verde) y `moire` (rojo + negro): "reflejan las texturas". Explorar en esa línea.
+- ❌ No gusta: `facetas` en cian (se ve plana, tipo vidriera).
+- Encargo "aro derretido" → `estilos/aro.py` + receta `aro_derretido.json`: toro 3D con pliegues, hundimiento y goteos;
+  capas longitudinales azul/verde con ~6 % de diferencia (moiré en la franja de transición), negro solo en sombra.
+  Aprendizaje: el color mezclado en toda la forma enturbia; mejor zonas de color con una franja común de moiré.

@@ -1,0 +1,34 @@
+{
+ "serie": "ARO",
+ "semilla": 3,
+ "receta": {
+  "nombre": "ARO",
+  "generador": "aro",
+  "papel": "A3",
+  "plumas": [
+   "Micron azul",
+   "Micron verde",
+   "Micron negro 0.3"
+  ],
+  "parametros": {
+   "derretir": 0.22,
+   "goteos": 4,
+   "largo-goteo": 0.9,
+   "moire": 1.06,
+   "corte": 0.5,
+   "franja": 0.22
+  },
+  "semilla": 8
+ },
+ "papel": "A3",
+ "plumas_por_capa": [
+  "1: Micron azul 0.3 mm",
+  "2: Micron verde 0.3 mm",
+  "3: Micron negro 0.3 0.3 mm"
+ ],
+ "control_tinta": "OK",
+ "tinta": [
+  "Totals    con tinta:   52.2 m"
+ ],
+ "archivo_plot": "ARO_003_plot.svg"
+}
