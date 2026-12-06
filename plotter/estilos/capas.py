@@ -87,16 +87,16 @@ PRESETS = {
         ]},
     "aro": {
         "superposicion": "opaco",
-        "recorte": {"tipo": "aro", "radio": 0.37, "grosor": 0.4, "caida": 0.14, "goteos": 4, "largo": 0.95, "semilla": 5},
-        "sombra": {"pluma": "Micron negro 0.3", "dx": 4, "dy": 6, "modo": "trama", "angulo": 45, "paso": 1.0},
+        "recorte": {"tipo": "aro", "radio": 0.37, "grosor": 0.46, "caida": 0.14, "goteos": 4, "largo": 0.95, "semilla": 5},
+        "sombra": {"pluma": "Micron negro 0.3", "dx": 5, "dy": 8, "modo": "trama", "angulo": 45, "paso": 1.0},
         "capas": [
             {"modo": "curvas", "semilla": 12, "escala": 200, "warp": 1.1, "giro": 90, "forma": None,
              "mapa": [[0, "Micron azul"], [0.5, "Micron azul real"], [1, "Micron azul"]],
              "separacion": 1.05, "cobertura": 0.9},
-            {"modo": "flujo", "semilla": 33, "escala": 170, "warp": 1.3, "giro": 0, "forma": 0.5,
+            {"modo": "flujo", "semilla": 34, "escala": 150, "warp": 1.2, "giro": 0, "forma": 0.47,
              "mapa": [[0, "Micron verde"], [0.6, "Micron verde claro"], [0.9, "Micron verde"], [1, "Micron verde"]],
              "separacion": 0.95, "cobertura": 0.95},
-            {"modo": "curvas", "semilla": 51, "escala": 140, "warp": 1.4, "giro": 45, "forma": 0.68,
+            {"modo": "curvas", "semilla": 52, "escala": 120, "warp": 1.3, "giro": 45, "forma": 0.6,
              "mapa": [[0, "Micron negro 0.3"], [1, "Micron negro 0.3"]], "separacion": 1.0, "cobertura": 0.85},
         ]},
 }
@@ -202,7 +202,9 @@ def recorte_aro(xs, ys, W, H, cfg, rng):
         f = np.clip((ys - y0) / L, 0, 1)
         ancho = w0 * (1 - f) ** 0.8 + w0 * 0.25 * np.exp(-((ys - y0 - L) / (w0 * 0.5)) ** 2)   # gota al final
         m |= (ys > y0 - w0) & (ys < y0 + L + w0 * 0.4) & (np.abs(xs - x0) < ancho)
-    return m
+    from scipy.ndimage import gaussian_filter                 # bordes redondeados, líquidos
+    res = (xs.shape[1] - 1) / max(xs[0, -1], 1e-9)
+    return gaussian_filter(m.astype(float), cfg.get("suavizado", 3.5) * res) > 0.5
 
 
 def trama(mask, res, W, H, angulo, paso):

@@ -35,3 +35,5 @@ Aprendizajes: curvas de nivel = aspecto topográfico (descartado); papel negro +
 - opaco: las de delante tapan, con borde y sombra proyectada → relieve de papeles (presets hojas, noche).
 - transparente: veladuras; mejor con 2 láminas de solape parcial (3 cruzándose en todo el papel = caos).
 - Noche: limitar el blanco a acentos (> 0.97 del campo); lámina cálida sobre fondo frío funciona.
+- Presets nuevos: `recortes` (5 láminas, sombra rayada), `veladuras_frias` (azul/verde/negro), `aro`
+  (recorte de aro con goteos, bordes suavizados). La sombra rayada (`"modo": "trama"`) da el 3D más claro.
