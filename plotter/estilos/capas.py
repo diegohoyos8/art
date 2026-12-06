@@ -24,7 +24,7 @@ from liquido import campo, ruido
 
 PRESETS = {
     "hojas": {
-        "superposicion": "opaco", "sombra": {"pluma": "Micron negro 0.3", "dx": 4, "dy": 6, "cobertura": 0.9},
+        "superposicion": "opaco", "sombra": {"pluma": "Micron negro 0.3", "dx": 7, "dy": 10, "cobertura": 1.0},
         "capas": [
             {"modo": "flujo", "semilla": 11, "escala": 300, "warp": 0.9, "giro": 60, "forma": None,
              "mapa": [[0, "Staedtler triplus cian"], [0.45, "Micron azul"], [0.7, "Staedtler triplus cian"], [1, "papel"]],
@@ -39,14 +39,12 @@ PRESETS = {
     "veladuras": {
         "superposicion": "transparente",
         "capas": [
-            {"modo": "flujo", "semilla": 5, "escala": 280, "warp": 1.0, "giro": 35, "forma": None,
-             "mapa": [[0, "Micron amarillo"], [0.4, "Micron naranja"], [0.7, "Micron rojo"], [1, "papel"]],
-             "separacion": 1.5, "cobertura": 0.9},
-            {"modo": "flujo", "semilla": 9, "escala": 240, "warp": 1.2, "giro": -55, "forma": None,
-             "mapa": [[0, "papel"], [0.3, "Staedtler triplus cian"], [0.6, "Micron azul"], [1, "Micron azul"]],
-             "separacion": 1.5, "cobertura": 0.9},
-            {"modo": "curvas", "semilla": 17, "escala": 200, "warp": 1.4, "giro": 0, "forma": 0.6,
-             "mapa": [[0, "Micron negro 0.3"], [1, "Micron negro 0.3"]], "separacion": 1.6, "cobertura": 0.7},
+            {"modo": "flujo", "semilla": 5, "escala": 280, "warp": 1.0, "giro": 35, "forma": 0.38,
+             "mapa": [[0, "Micron amarillo"], [0.5, "Micron naranja"], [0.8, "Micron rojo"], [1, "Micron rojo"]],
+             "separacion": 1.25, "cobertura": 0.95},
+            {"modo": "curvas", "semilla": 9, "escala": 240, "warp": 1.2, "giro": -55, "forma": 0.42,
+             "mapa": [[0, "Staedtler triplus cian"], [0.6, "Micron azul"], [1, "Micron azul"]],
+             "separacion": 1.25, "cobertura": 0.95},
         ]},
     "noche": {
         "superposicion": "opaco", "sombra": {"pluma": "papel", "dx": 4, "dy": 6, "cobertura": 1.0}, "color_papel": "#15171c",
@@ -54,9 +52,9 @@ PRESETS = {
             {"modo": "curvas", "semilla": 2, "escala": 260, "warp": 1.1, "giro": 35, "forma": None,
              "mapa": [[0, "papel"], [0.35, "Gelly Roll Moonlight azul"], [0.6, "Gelly Roll Moonlight turquesa"], [1, "Gelly Roll Moonlight azul"]],
              "separacion": 1.3, "cobertura": 0.8},
-            {"modo": "flujo", "semilla": 41, "escala": 200, "warp": 1.3, "giro": -30, "forma": 0.55,
-             "mapa": [[0, "Gelly Roll Moonlight rojo"], [0.5, "Gelly Roll Moonlight naranja"], [0.85, "Gelly Roll blanco 0.5"], [1, "Gelly Roll blanco 0.5"]],
-             "separacion": 1.1, "cobertura": 0.95},
+            {"modo": "flujo", "semilla": 41, "escala": 200, "warp": 1.3, "giro": -30, "forma": 0.6,
+             "mapa": [[0.55, "Gelly Roll Moonlight rojo"], [0.72, "Gelly Roll Moonlight naranja"], [0.9, "Gelly Roll Moonlight rojo"], [0.97, "Gelly Roll blanco 0.5"], [1, "Gelly Roll blanco 0.5"]],
+             "separacion": 1.2, "cobertura": 0.95},
         ]},
 }
 
