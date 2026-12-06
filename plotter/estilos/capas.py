@@ -56,6 +56,49 @@ PRESETS = {
              "mapa": [[0.55, "Gelly Roll Moonlight rojo"], [0.72, "Gelly Roll Moonlight naranja"], [0.9, "Gelly Roll Moonlight rojo"], [0.97, "Gelly Roll blanco 0.5"], [1, "Gelly Roll blanco 0.5"]],
              "separacion": 1.2, "cobertura": 0.95},
         ]},
+    "recortes": {
+        "superposicion": "opaco",
+        "sombra": {"pluma": "Micron negro 0.3", "dx": 6, "dy": 9, "modo": "trama", "angulo": 45, "paso": 1.0},
+        "capas": [
+            {"modo": "curvas", "semilla": 3, "escala": 320, "warp": 0.9, "giro": 70, "forma": None,
+             "mapa": [[0, "Staedtler triplus cian"], [0.6, "Micron azul"], [1, "Staedtler triplus cian"]],
+             "separacion": 1.3, "cobertura": 0.85},
+            {"modo": "flujo", "semilla": 14, "escala": 260, "warp": 1.0, "giro": 20, "forma": 0.45,
+             "mapa": [[0, "Micron amarillo"], [0.6, "Micron naranja"], [1, "Micron amarillo"]],
+             "separacion": 1.1, "cobertura": 0.9},
+            {"modo": "curvas", "semilla": 29, "escala": 220, "warp": 1.2, "giro": -15, "forma": 0.55,
+             "mapa": [[0, "Micron rojo"], [0.7, "Micron naranja"], [1, "Micron rojo"]],
+             "separacion": 1.1, "cobertura": 0.9},
+            {"modo": "flujo", "semilla": 47, "escala": 190, "warp": 1.3, "giro": 5, "forma": 0.64,
+             "mapa": [[0, "Micron azul"], [0.7, "Micron negro 0.3"], [1, "Micron azul"]],
+             "separacion": 0.95, "cobertura": 0.95},
+            {"modo": "curvas", "semilla": 61, "escala": 160, "warp": 1.4, "giro": 40, "forma": 0.74,
+             "mapa": [[0, "Micron rojo"], [1, "Micron rojo"]], "separacion": 1.0, "cobertura": 0.9},
+        ]},
+    "veladuras_frias": {
+        "superposicion": "transparente",
+        "capas": [
+            {"modo": "flujo", "semilla": 8, "escala": 280, "warp": 1.0, "giro": 30, "forma": 0.36,
+             "mapa": [[0, "Micron azul real"], [0.55, "Micron azul"], [0.85, "Micron negro 0.3"], [1, "Micron negro 0.3"]],
+             "separacion": 1.25, "cobertura": 0.95},
+            {"modo": "curvas", "semilla": 19, "escala": 250, "warp": 1.2, "giro": -50, "forma": 0.4,
+             "mapa": [[0, "Micron verde claro"], [0.55, "Micron verde"], [1, "Micron verde"]],
+             "separacion": 1.25, "cobertura": 0.95},
+        ]},
+    "aro": {
+        "superposicion": "opaco",
+        "recorte": {"tipo": "aro", "radio": 0.37, "grosor": 0.4, "caida": 0.14, "goteos": 4, "largo": 0.95, "semilla": 5},
+        "sombra": {"pluma": "Micron negro 0.3", "dx": 4, "dy": 6, "modo": "trama", "angulo": 45, "paso": 1.0},
+        "capas": [
+            {"modo": "curvas", "semilla": 12, "escala": 200, "warp": 1.1, "giro": 90, "forma": None,
+             "mapa": [[0, "Micron azul"], [0.5, "Micron azul real"], [1, "Micron azul"]],
+             "separacion": 1.05, "cobertura": 0.9},
+            {"modo": "flujo", "semilla": 33, "escala": 170, "warp": 1.3, "giro": 0, "forma": 0.5,
+             "mapa": [[0, "Micron verde"], [0.6, "Micron verde claro"], [0.9, "Micron verde"], [1, "Micron verde"]],
+             "separacion": 0.95, "cobertura": 0.95},
+            {"modo": "curvas", "semilla": 51, "escala": 140, "warp": 1.4, "giro": 45, "forma": 0.68,
+             "mapa": [[0, "Micron negro 0.3"], [1, "Micron negro 0.3"]], "separacion": 1.0, "cobertura": 0.85},
+        ]},
 }
 
 
@@ -141,6 +184,45 @@ def lineas_curvas(F, G, region, res, sep_min, rng):
     return out
 
 
+def recorte_aro(xs, ys, W, H, cfg, rng):
+    """Aro de borde orgánico con goteos que caen desde su parte baja."""
+    cx, cy = W / 2, H * cfg.get("centro_y", 0.42)
+    R = min(W, H) * cfg.get("radio", 0.36)
+    grosor = R * cfg.get("grosor", 0.38)
+    th = np.arctan2(ys - cy, xs - cx); d = np.hypot(xs - cx, ys - cy)
+    ond = sum(rng.uniform(0.02, 0.05) * np.cos(k * th + rng.uniform(0, 6.3)) for k in (3, 5, 7))
+    r_out = R * (1 + ond); r_in = (R - grosor) * (1 + 0.6 * ond)
+    abajo = np.clip(np.sin(th), 0, 1)                       # y crece hacia abajo
+    r_out = r_out * (1 + cfg.get("caida", 0.12) * abajo ** 2)   # la mitad baja cede
+    m = (d < r_out) & (d > r_in)
+    for _ in range(cfg.get("goteos", 4)):                   # goteos: lenguas que se afinan al caer
+        ang = rng.uniform(0.15, 0.85) * np.pi
+        x0 = cx + R * 0.97 * np.cos(ang); y0 = cy + R * 0.97 * np.sin(ang) * (1 + cfg.get("caida", 0.12))
+        L = R * rng.uniform(0.35, cfg.get("largo", 0.9)); w0 = grosor * rng.uniform(0.25, 0.45)
+        f = np.clip((ys - y0) / L, 0, 1)
+        ancho = w0 * (1 - f) ** 0.8 + w0 * 0.25 * np.exp(-((ys - y0 - L) / (w0 * 0.5)) ** 2)   # gota al final
+        m |= (ys > y0 - w0) & (ys < y0 + L + w0 * 0.4) & (np.abs(xs - x0) < ancho)
+    return m
+
+
+def trama(mask, res, W, H, angulo, paso):
+    """Rayado recto recortado a una máscara (para sombras)."""
+    d = np.array([np.cos(angulo), np.sin(angulo)]); n = np.array([-d[1], d[0]])
+    R = np.hypot(W, H); c = np.array([W / 2, H / 2]); t = np.arange(-R / 2, R / 2, 0.5)
+    out = []
+    gh, gw = mask.shape
+    for off in np.arange(-R / 2, R / 2, paso):
+        P = c + n * off + t[:, None] * d
+        ok = (P[:, 0] > 0) & (P[:, 0] < W) & (P[:, 1] > 0) & (P[:, 1] < H)
+        k = np.zeros(len(P), bool)
+        k[ok] = mask[np.clip((P[ok, 1] * res).astype(int), 0, gh - 1), np.clip((P[ok, 0] * res).astype(int), 0, gw - 1)]
+        e = np.flatnonzero(np.diff(np.r_[0, k.astype(int), 0]))
+        for s0, s1 in zip(e[::2], e[1::2]):
+            if s1 - s0 > 3:
+                out.append(P[s0:s1])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-o", "--salida", default="capas.svg")
@@ -160,6 +242,9 @@ def main():
     shape = (int(H * res), int(W * res))
     ys, xs = np.mgrid[0:shape[0], 0:shape[1]] / res
     marco = (xs > a.margen) & (xs < W - a.margen) & (ys > a.margen) & (ys < H - a.margen)
+    rec = spec.get("recorte")
+    if rec and rec.get("tipo") == "aro":
+        marco &= recorte_aro(xs, ys, W, H, rec, np.random.default_rng(rec.get("semilla", 1) + a.semilla))
 
     # campos y láminas
     capas = []
@@ -214,7 +299,7 @@ def main():
             for k in range(len(keys) - 1, -1, -1):
                 lo = cum[k - 1] if k else 0
                 ink[(r >= lo) & (r < cum[k])] = keys[k]
-            if sombra is not None and zona_sombra.any():
+            if sombra is not None and zona_sombra.any() and sombra.get("modo") != "trama":
                 sh = zona_sombra[iy, ix] & (ranks[ci] < sombra.get("cobertura", 0.9))
                 ink[sh] = sombra["pluma"]
             cambios = np.flatnonzero(np.r_[True, ink[1:] != ink[:-1], True])
@@ -229,6 +314,10 @@ def main():
             for cc in find_contours((L["mask"] & ~binary_dilation(delante, iterations=hueco_px)).astype(float), 0.5):
                 if len(cc) > 30:
                     por_pluma.setdefault(principal, []).append(cc[::2, ::-1] / res)
+        if sombra is not None and sombra.get("modo") == "trama" and zona_sombra.any():
+            ts = trama(zona_sombra, res, W, H, np.deg2rad(sombra.get("angulo", 45)), sombra.get("paso", 1.0))
+            por_pluma.setdefault(sombra["pluma"], []).extend(ts)
+            print(f"    sombra rayada: {len(ts)} trazos")
         print(f"  capa {i + 1} ({c.get('modo', 'flujo')}): {len(curvas)} curvas, {n_tr} trazos")
 
     nombres = list(por_pluma)
