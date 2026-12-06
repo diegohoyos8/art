@@ -1,0 +1,3 @@
+{"nombre": "LIQUIDO_CREMA", "generador": "liquido", "papel": "A3", "color_papel": "#f6efe2",
+ "plumas": ["Micron negro 0.3", "Micron azul", "Staedtler triplus cian", "Micron rojo"],
+ "parametros": {"mapa": "0:1,0.22:1,0.38:2,0.52:3,0.64:2,0.78:4,0.9:papel,1:papel"}, "semilla": 2}

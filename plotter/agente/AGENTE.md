@@ -29,7 +29,7 @@ coherentes con el gusto del usuario y que nunca dañen el papel.
 - Responder en español.
 
 ## Técnicas disponibles (`plotter/estilos/superficies.py`, `plotter/estilos/aro.py`)
-`tela` · `relieve` · `facetas` · `moire` · `bloques` · `aro` (forma 3D derretida con moiré), más los estilos anteriores
+`tela` · `relieve` · `facetas` · `moire` · `bloques` · `aro` (forma 3D derretida con moiré) · `liquido` (gradientes líquidos, `estilos/liquido.py`), más los estilos anteriores
 (`flowfield`, `truchet`, `circuito`, `colores`, `lineart`, `retrato_flujo`, `mapa`).
 Pendientes: `abanicos` (chris bly lattice), barridos 3D con Blender (dendotmake), polar/skyline.
 

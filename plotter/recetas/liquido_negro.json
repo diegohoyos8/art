@@ -1,0 +1,3 @@
+{"nombre": "LIQUIDO_NEGRO", "generador": "liquido", "papel": "A3", "color_papel": "#15171c",
+ "plumas": ["Gelly Roll Moonlight azul", "Gelly Roll Moonlight turquesa", "Gelly Roll Moonlight rojo", "Gelly Roll blanco 0.5"],
+ "parametros": {"mapa": "0:papel,0.25:papel,0.4:1,0.55:2,0.66:1,0.78:3,0.9:4,1:4", "separacion": 1.1}, "semilla": 2}

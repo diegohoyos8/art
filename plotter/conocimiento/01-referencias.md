@@ -22,3 +22,10 @@ combinaciones de color (rojo, amarillo, azul)**. Favorita: la nº 2 (Ranolph, "S
 - Encargo "aro derretido" → `estilos/aro.py` + receta `aro_derretido.json`: toro 3D con pliegues, hundimiento y goteos;
   capas longitudinales azul/verde con ~6 % de diferencia (moiré en la franja de transición), negro solo en sombra.
   Aprendizaje: el color mezclado en toda la forma enturbia; mejor zonas de color con una franja común de moiré.
+
+## Segunda tanda (ref_16-19): gradientes líquidos con grano
+Pinterest "grainy liquid gradient": campos de color fluidos (seda/agua), transiciones muy suaves, mucho negro,
+acentos cian/azul/rojo/naranja, grano fino. Feedback: el ARO "sigue sin lograrlo"; buscar transiciones suaves y
+varios colores. Traducción a plotter → `estilos/liquido.py`: domain warping + líneas de flujo equiespaciadas que se
+juntan en los pliegues + mapa de gradiente (la pluma cambia a lo largo de cada línea con umbral fijo por línea) + grano.
+Aprendizajes: curvas de nivel = aspecto topográfico (descartado); papel negro + gel opaco es lo más fiel a estas referencias.

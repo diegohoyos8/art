@@ -1059,6 +1059,36 @@
    "tengo": false,
    "opaco": true,
    "nota": "gel opaco (fluorescente) para papel negro; grosor aproximado"
+  },
+  {
+   "nombre": "Gelly Roll Moonlight rojo",
+   "marca": "Sakura",
+   "tipo": "gel",
+   "color": "#ff4a3a",
+   "grosor": 0.4,
+   "tengo": false,
+   "opaco": true,
+   "nota": "gel opaco (fluorescente) para papel negro; grosor aproximado"
+  },
+  {
+   "nombre": "Gelly Roll Moonlight naranja",
+   "marca": "Sakura",
+   "tipo": "gel",
+   "color": "#ff8a2a",
+   "grosor": 0.4,
+   "tengo": false,
+   "opaco": true,
+   "nota": "gel opaco (fluorescente) para papel negro; grosor aproximado"
+  },
+  {
+   "nombre": "Gelly Roll Moonlight amarillo",
+   "marca": "Sakura",
+   "tipo": "gel",
+   "color": "#ffe23a",
+   "grosor": 0.4,
+   "tengo": false,
+   "opaco": true,
+   "nota": "gel opaco (fluorescente) para papel negro; grosor aproximado"
   }
  ]
 }
