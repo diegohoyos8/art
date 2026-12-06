@@ -1029,6 +1029,36 @@
    "grosor": 0.3,
    "tengo": false,
    "nota": "barata y fiable para plotter"
+  },
+  {
+   "nombre": "Gelly Roll Moonlight azul",
+   "marca": "Sakura",
+   "tipo": "gel",
+   "color": "#3d7be8",
+   "grosor": 0.4,
+   "tengo": false,
+   "opaco": true,
+   "nota": "gel opaco (fluorescente) para papel negro; grosor aproximado"
+  },
+  {
+   "nombre": "Gelly Roll Moonlight verde",
+   "marca": "Sakura",
+   "tipo": "gel",
+   "color": "#47c46e",
+   "grosor": 0.4,
+   "tengo": false,
+   "opaco": true,
+   "nota": "gel opaco (fluorescente) para papel negro; grosor aproximado"
+  },
+  {
+   "nombre": "Gelly Roll Moonlight turquesa",
+   "marca": "Sakura",
+   "tipo": "gel",
+   "color": "#2ec4c4",
+   "grosor": 0.4,
+   "tengo": false,
+   "opaco": true,
+   "nota": "gel opaco (fluorescente) para papel negro; grosor aproximado"
   }
  ]
 }
