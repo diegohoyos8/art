@@ -1,0 +1,29 @@
+{
+ "serie": "LIMINAL",
+ "semilla": 5,
+ "receta": {
+  "nombre": "LIMINAL",
+  "generador": "superficies",
+  "tecnica": "moire",
+  "papel": "A3",
+  "plumas": [
+   "Micron rojo",
+   "Micron negro 0.3"
+  ],
+  "parametros": {
+   "desplazamiento": 4,
+   "torsion": 2.5
+  },
+  "semilla": 5
+ },
+ "papel": "A3",
+ "plumas_por_capa": [
+  "1: Micron rojo 0.3 mm",
+  "2: Micron negro 0.3 0.3 mm"
+ ],
+ "control_tinta": "OK",
+ "tinta": [
+  "Totals    con tinta:   88.6 m"
+ ],
+ "archivo_plot": "LIMINAL_005_plot.svg"
+}

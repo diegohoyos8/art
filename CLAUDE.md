@@ -11,4 +11,6 @@
 - Catálogo de plumas: `plotter/plumas.json`. Cuando el usuario diga que tiene o compra una pluma,
   márcala con `"tengo": true` (añádela si no existe). Para obras de color usa `--solo-mias` si tiene
   suficientes plumas; si no, recomienda qué comprar comparando ambos informes.
+- Arte abstracto/series: sigue `plotter/agente/AGENTE.md` (conocimiento en `plotter/conocimiento/`,
+  recetas en `plotter/recetas/`, producción con `plotter/producir.py`, salida en `obras/`).
 - Responde en español.

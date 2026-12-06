@@ -1,0 +1,3 @@
+{"nombre": "PRIMARIOS", "generador": "superficies", "tecnica": "bloques", "papel": "A3",
+ "plumas": ["Micron amarillo", "Micron rojo", "Micron azul", "Micron negro 0.3"],
+ "parametros": {"divisiones": 14, "contorno": true}, "semilla": 11}

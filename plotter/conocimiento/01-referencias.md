@@ -1,0 +1,17 @@
+# Análisis de referencias (input/referencias/)
+
+Gusto declarado: **abstracto, geométrico, texturas, profundidad tipo tela, efectos 3D por capas,
+combinaciones de color (rojo, amarillo, azul)**. Favorita: la nº 2 (Ranolph, "STEPS 20 CYAN").
+
+| # | Autor / obra | Técnica | Receta del sistema |
+|---|---|---|---|
+| 01 | dendotmake, "Doodling in 3D" | Tubos/barridos 3D con secciones y líneas ocultas | `relieve` (y futuro: barridos con Blender) |
+| 02 | Ranolph, STEPS 20 CYAN (A3 acuarela, Pitt) | Forma facetada; cada cara con trama casi paralela; la luz = densidad | `facetas` |
+| 03-04 | Ranolph, SURFACES 18 MOIRÉ | Líneas paralelas desplazadas por un campo → tela; 2ª capa en otro color → moiré | `tela` |
+| 05 | Ranolph, LIMINAL 49 MOIRÉ | Anillos cerrados deformados en 2 colores desfasados | `moire` |
+| 06 | Lostpixels | Mosaico de rectángulos con tramas distintas, estilográfica, 2 colores | `bloques` (variante tramas) |
+| 07-08 | chris bly, lattice | Rejilla isométrica de abanicos de líneas; zonas en relieve | pendiente: `abanicos` |
+| 09 | chris bly, ciudad radial | Skyline en proyección polar, blanco sobre negro | pendiente (mapas + polar) |
+| 10 | chris bly, bloques primarios | Rectángulos tramados R/Y/B/negro, degradados de espaciado, guías | `bloques` |
+| 11-14 | chris bly, Genuary 27 | Truchet curvo con trazo grueso (pluma de punta ancha) | `truchet` (existente) |
+| 13 | DesignMorphine (Rhino+Grasshopper) | Píxeles/barras de punta ancha | pendiente |

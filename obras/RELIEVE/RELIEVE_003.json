@@ -1,0 +1,26 @@
+{
+ "serie": "RELIEVE",
+ "semilla": 3,
+ "receta": {
+  "nombre": "RELIEVE",
+  "generador": "superficies",
+  "tecnica": "relieve",
+  "papel": "A3",
+  "plumas": [
+   "Micron negro 0.3"
+  ],
+  "parametros": {
+   "pliegues": 6
+  },
+  "semilla": 3
+ },
+ "papel": "A3",
+ "plumas_por_capa": [
+  "1: Micron negro 0.3 0.3 mm"
+ ],
+ "control_tinta": "OK",
+ "tinta": [
+  "Totals    con tinta:   60.0 m"
+ ],
+ "archivo_plot": "RELIEVE_003_plot.svg"
+}

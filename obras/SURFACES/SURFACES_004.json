@@ -1,0 +1,29 @@
+{
+ "serie": "SURFACES",
+ "semilla": 4,
+ "receta": {
+  "nombre": "SURFACES",
+  "generador": "superficies",
+  "tecnica": "tela",
+  "papel": "A3",
+  "plumas": [
+   "Micron azul",
+   "Micron verde claro"
+  ],
+  "parametros": {
+   "pliegues": 5,
+   "giro-capas": 2
+  },
+  "semilla": 4
+ },
+ "papel": "A3",
+ "plumas_por_capa": [
+  "1: Micron azul 0.3 mm",
+  "2: Micron verde claro 0.3 mm"
+ ],
+ "control_tinta": "OK",
+ "tinta": [
+  "Totals    con tinta:  168.9 m"
+ ],
+ "archivo_plot": "SURFACES_004_plot.svg"
+}

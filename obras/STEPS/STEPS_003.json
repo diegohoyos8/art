@@ -1,0 +1,26 @@
+{
+ "serie": "STEPS",
+ "semilla": 3,
+ "receta": {
+  "nombre": "STEPS",
+  "generador": "superficies",
+  "tecnica": "facetas",
+  "papel": "A3",
+  "plumas": [
+   "Staedtler triplus cian"
+  ],
+  "parametros": {
+   "caras": 7
+  },
+  "semilla": 6
+ },
+ "papel": "A3",
+ "plumas_por_capa": [
+  "1: Staedtler triplus cian 0.3 mm"
+ ],
+ "control_tinta": "OK",
+ "tinta": [
+  "Totals    con tinta:   31.7 m"
+ ],
+ "archivo_plot": "STEPS_003_plot.svg"
+}

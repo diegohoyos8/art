@@ -1,0 +1,33 @@
+{
+ "serie": "PRIMARIOS",
+ "semilla": 11,
+ "receta": {
+  "nombre": "PRIMARIOS",
+  "generador": "superficies",
+  "tecnica": "bloques",
+  "papel": "A3",
+  "plumas": [
+   "Micron amarillo",
+   "Micron rojo",
+   "Micron azul",
+   "Micron negro 0.3"
+  ],
+  "parametros": {
+   "divisiones": 14,
+   "contorno": true
+  },
+  "semilla": 11
+ },
+ "papel": "A3",
+ "plumas_por_capa": [
+  "1: Micron amarillo 0.3 mm",
+  "2: Micron rojo 0.3 mm",
+  "3: Micron azul 0.3 mm",
+  "4: Micron negro 0.3 0.3 mm"
+ ],
+ "control_tinta": "OK",
+ "tinta": [
+  "Totals    con tinta:   53.5 m"
+ ],
+ "archivo_plot": "PRIMARIOS_011_plot.svg"
+}
