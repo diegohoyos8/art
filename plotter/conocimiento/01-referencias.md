@@ -29,3 +29,9 @@ acentos cian/azul/rojo/naranja, grano fino. Feedback: el ARO "sigue sin lograrlo
 varios colores. Traducción a plotter → `estilos/liquido.py`: domain warping + líneas de flujo equiespaciadas que se
 juntan en los pliegues + mapa de gradiente (la pluma cambia a lo largo de cada línea con umbral fijo por línea) + grano.
 Aprendizajes: curvas de nivel = aspecto topográfico (descartado); papel negro + gel opaco es lo más fiel a estas referencias.
+
+## Capas superpuestas (feedback: el aspecto "topográfico" SÍ gusta; explorar capas)
+`estilos/capas.py`: láminas con campo, técnica (flujo | curvas) y mapa propios.
+- opaco: las de delante tapan, con borde y sombra proyectada → relieve de papeles (presets hojas, noche).
+- transparente: veladuras; mejor con 2 láminas de solape parcial (3 cruzándose en todo el papel = caos).
+- Noche: limitar el blanco a acentos (> 0.97 del campo); lámina cálida sobre fondo frío funciona.

@@ -45,8 +45,9 @@ def producir(r, semilla, outdir):
     cmd = [PY, os.path.join(RAIZ, "estilos", r["generador"] + ".py")]
     if r.get("tecnica"):
         cmd.append(r["tecnica"])
-    cmd += ["-o", base + ".svg", "--papel", r.get("papel", "A3"), "--semilla", str(semilla),
-            "--plumas", ",".join(p["nombre"] for p in pens)]
+    cmd += ["-o", base + ".svg", "--papel", r.get("papel", "A3"), "--semilla", str(semilla)]
+    if pens:
+        cmd += ["--plumas", ",".join(p["nombre"] for p in pens)]
     for k, v in r.get("parametros", {}).items():
         if v is True:
             cmd.append(f"--{k}")
@@ -55,6 +56,10 @@ def producir(r, semilla, outdir):
     log = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.join(RAIZ, "estilos"))
     if log.returncode:
         print(log.stdout, log.stderr); raise SystemExit("Fallo del generador")
+    if not pens:   # el generador decide las plumas (p.ej. capas.py): se leen de su salida
+        import re as _re
+        linea = [l for l in log.stdout.splitlines() if l.startswith("Plumas por capa")]
+        pens = [pluma(_re.sub(r" [0-9.]+$", "", x.split("=", 1)[1])) for x in linea[0].split(": ", 1)[1].split(", ")] if linea else []
     grosores = ",".join(str(p["grosor"]) for p in pens)
     prep = subprocess.run(["bash", os.path.join(RAIZ, "preparar.sh"), base + ".svg", r.get("papel", "A3").lower(), grosores],
                           capture_output=True, text=True)
